@@ -3,6 +3,7 @@ import fs from 'fs/promises';
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 import path from 'path';
+import { withBasePath } from '@/lib/base-path';
 
 // Streaming event types
 type StreamingEvent = {
@@ -224,7 +225,7 @@ export async function POST(request: NextRequest) {
                                         filename,
                                         b64_json: event.b64_json || '',
                                         output_format: fileExtension,
-                                        ...(effectiveStorageMode === 'fs' ? { path: `/api/image/${filename}` } : {})
+                                        ...(effectiveStorageMode === 'fs' ? { path: withBasePath(`/api/image/${filename}`) } : {})
                                     };
                                     completedImages.push(imageData);
 
@@ -233,7 +234,7 @@ export async function POST(request: NextRequest) {
                                         index: currentIndex,
                                         filename,
                                         b64_json: event.b64_json,
-                                        path: effectiveStorageMode === 'fs' ? `/api/image/${filename}` : undefined,
+                                        path: effectiveStorageMode === 'fs' ? withBasePath(`/api/image/${filename}`) : undefined,
                                         output_format: fileExtension
                                     };
                                     controller.enqueue(encoder.encode(`data: ${JSON.stringify(completedEvent)}\n\n`));
@@ -368,7 +369,7 @@ export async function POST(request: NextRequest) {
                                         filename,
                                         b64_json: event.b64_json || '',
                                         output_format: fileExtension,
-                                        ...(effectiveStorageMode === 'fs' ? { path: `/api/image/${filename}` } : {})
+                                        ...(effectiveStorageMode === 'fs' ? { path: withBasePath(`/api/image/${filename}`) } : {})
                                     };
                                     completedImages.push(imageData);
 
@@ -377,7 +378,7 @@ export async function POST(request: NextRequest) {
                                         index: currentIndex,
                                         filename,
                                         b64_json: event.b64_json,
-                                        path: effectiveStorageMode === 'fs' ? `/api/image/${filename}` : undefined,
+                                        path: effectiveStorageMode === 'fs' ? withBasePath(`/api/image/${filename}`) : undefined,
                                         output_format: fileExtension
                                     };
                                     controller.enqueue(encoder.encode(`data: ${JSON.stringify(completedEvent)}\n\n`));
@@ -469,7 +470,7 @@ export async function POST(request: NextRequest) {
                 };
 
                 if (effectiveStorageMode === 'fs') {
-                    imageResult.path = `/api/image/${filename}`;
+                    imageResult.path = withBasePath(`/api/image/${filename}`);
                 }
 
                 return imageResult;

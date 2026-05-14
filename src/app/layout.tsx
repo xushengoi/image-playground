@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: 'GPT Image Playground',
-    description: "Generate and edit images using OpenAI's GPT Image models.",
+    title: 'GPT 图像 Playground',
+    description: '使用 OpenAI 的 GPT 图像模型生成和编辑图像。',
     icons: {
         icon: '/favicon.svg'
     }

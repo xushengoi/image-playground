@@ -1,6 +1,7 @@
 'use client';
 
 import type { HistoryMetadata } from '@/app/page';
+import { withBasePath } from '@/lib/base-path';
 import { getModelRates, type GptImageModel } from '@/lib/cost-utils';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -205,7 +206,7 @@ function HistoryPanelImpl({
                                 if (originalStorageMode === 'indexeddb') {
                                     thumbnailUrl = getImageSrc(firstImage.filename);
                                 } else {
-                                    thumbnailUrl = `/api/image/${firstImage.filename}`;
+                                    thumbnailUrl = withBasePath(`/api/image/${firstImage.filename}`);
                                 }
                             }
 
