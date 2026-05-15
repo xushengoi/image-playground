@@ -16,19 +16,19 @@ export function ModeToggle({ currentMode, onModeChange }: ModeToggleProps) {
             <TabsList className='grid h-auto grid-cols-2 gap-1 rounded-md border-none bg-transparent p-0'>
                 <TabsTrigger
                     value='generate'
-                    className={`rounded-md border px-3 py-1 text-sm transition-colors ${
+                    className={`rounded-md border px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-0 ${
                         currentMode === 'generate'
-                            ? 'border-white bg-white text-black'
-                            : 'border-dashed border-white/30 bg-transparent text-white/60 hover:border-white/50 hover:text-white/80'
+                            ? 'border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground'
+                            : 'border-transparent bg-transparent text-muted-foreground hover:border-primary/50 hover:text-foreground'
                     } `}>
                     生成
                 </TabsTrigger>
                 <TabsTrigger
                     value='edit'
-                    className={`rounded-md border px-3 py-1 text-sm transition-colors ${
+                    className={`rounded-md border px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-0 ${
                         currentMode === 'edit'
-                            ? 'border-white bg-white text-black'
-                            : 'border-dashed border-white/30 bg-transparent text-white/60 hover:border-white/50 hover:text-white/80'
+                            ? 'border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground'
+                            : 'border-transparent bg-transparent text-muted-foreground hover:border-primary/50 hover:text-foreground'
                     } `}>
                     编辑
                 </TabsTrigger>

@@ -29,7 +29,7 @@ import {
     Lock,
     LockOpen,
     HelpCircle,
-    SquareDashed
+    Ruler
 } from 'lucide-react';
 import * as React from 'react';
 
@@ -101,10 +101,10 @@ const RadioItemWithIcon = ({
         <RadioGroupItem
             value={value}
             id={id}
-            className='border-white/40 text-white data-[state=checked]:border-white data-[state=checked]:text-white'
+            className='border-border text-foreground data-[state=checked]:border-primary data-[state=checked]:text-primary'
         />
-        <Label htmlFor={id} className='flex cursor-pointer items-center gap-2 text-base text-white/80'>
-            <Icon className='h-5 w-5 text-white/60' />
+        <Label htmlFor={id} className='flex cursor-pointer items-center gap-2 text-base text-foreground/80'>
+            <Icon className='h-5 w-5 text-muted-foreground' />
             {label}
         </Label>
     </div>
@@ -196,50 +196,50 @@ export function GenerationForm({
     };
 
     return (
-        <Card className='flex h-full w-full flex-col overflow-hidden rounded-lg border border-white/10 bg-black'>
-            <CardHeader className='flex items-start justify-between border-b border-white/10 pb-4'>
+        <Card className='flex h-full w-full flex-col overflow-hidden rounded-lg border border-border bg-card'>
+            <CardHeader className='flex items-start justify-between border-b border-border pb-4'>
                 <div>
                     <div className='flex items-center'>
-                        <CardTitle className='py-1 text-lg font-medium text-white'>生成图像</CardTitle>
+                        <CardTitle className='py-1 text-lg font-medium text-card-foreground'>生成图像</CardTitle>
                         {isPasswordRequiredByBackend && (
                             <Button
                                 variant='ghost'
                                 size='icon'
                                 onClick={onOpenPasswordDialog}
-                                className='ml-2 text-white/60 hover:text-white'
+                                className='ml-2 text-muted-foreground hover:text-foreground'
                                 aria-label='配置密码'>
                                 {clientPasswordHash ? <Lock className='h-4 w-4' /> : <LockOpen className='h-4 w-4' />}
                             </Button>
                         )}
                     </div>
-                    <CardDescription className='mt-1 text-white/60'>根据文本提示词创建新图像。</CardDescription>
+                    <CardDescription className='mt-1 text-muted-foreground'>根据文本提示词创建新图像。</CardDescription>
                 </div>
                 <ModeToggle currentMode={currentMode} onModeChange={onModeChange} />
             </CardHeader>
             <form onSubmit={handleSubmit} className='flex h-full flex-1 flex-col overflow-hidden'>
                 <CardContent className='flex-1 space-y-5 overflow-y-auto p-4'>
                     <div className='space-y-1.5'>
-                        <Label htmlFor='model-select' className='text-white'>
+                        <Label htmlFor='model-select' className='text-foreground'>
                             模型
                         </Label>
                         <div className='flex items-center gap-4'>
                             <Select value={model} onValueChange={(value) => setModel(value as GenerationFormData['model'])} disabled={isLoading}>
                                 <SelectTrigger
                                     id='model-select'
-                                    className='w-[180px] rounded-md border border-white/20 bg-black text-white focus:border-white/50 focus:ring-white/50'>
+                                    className='w-[180px] rounded-md border border-input bg-background text-foreground focus:border-ring focus:ring-ring/50'>
                                     <SelectValue placeholder='选择模型' />
                                 </SelectTrigger>
-                                <SelectContent className='border-white/20 bg-black text-white'>
-                                    <SelectItem value='gpt-image-2' className='focus:bg-white/10'>
+                                <SelectContent className='border-input bg-background text-foreground'>
+                                    <SelectItem value='gpt-image-2' className='focus:bg-accent'>
                                         gpt-image-2
                                     </SelectItem>
-                                    <SelectItem value='gpt-image-1.5' className='focus:bg-white/10'>
+                                    <SelectItem value='gpt-image-1.5' className='focus:bg-accent'>
                                         gpt-image-1.5
                                     </SelectItem>
-                                    <SelectItem value='gpt-image-1' className='focus:bg-white/10'>
+                                    <SelectItem value='gpt-image-1' className='focus:bg-accent'>
                                         gpt-image-1
                                     </SelectItem>
-                                    <SelectItem value='gpt-image-1-mini' className='focus:bg-white/10'>
+                                    <SelectItem value='gpt-image-1-mini' className='focus:bg-accent'>
                                         gpt-image-1-mini
                                     </SelectItem>
                                 </SelectContent>
@@ -252,11 +252,11 @@ export function GenerationForm({
                                             checked={enableStreaming}
                                             onCheckedChange={(checked) => setEnableStreaming(!!checked)}
                                             disabled={isLoading || n[0] > 1}
-                                            className='border-white/40 data-[state=checked]:border-white data-[state=checked]:bg-white data-[state=checked]:text-black disabled:cursor-not-allowed disabled:opacity-50'
+                                            className='border-border data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50'
                                         />
                                         <Label
                                             htmlFor='enable-streaming'
-                                            className={`text-sm ${n[0] > 1 ? 'cursor-not-allowed text-white/40' : 'cursor-pointer text-white/80'}`}>
+                                            className={`text-sm ${n[0] > 1 ? 'cursor-not-allowed text-muted-foreground/70' : 'cursor-pointer text-foreground/80'}`}>
                                             启用流式传输
                                         </Label>
                                     </div>
@@ -273,10 +273,10 @@ export function GenerationForm({
                     {enableStreaming && (
                         <div className='space-y-3'>
                             <div className='flex items-center gap-2'>
-                                <Label className='text-white'>预览图数量</Label>
+                                <Label className='text-foreground'>预览图数量</Label>
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <HelpCircle className='h-4 w-4 cursor-help text-white/40 hover:text-white/60' />
+                                        <HelpCircle className='h-4 w-4 cursor-help text-muted-foreground/70 hover:text-muted-foreground' />
                                     </TooltipTrigger>
                                     <TooltipContent className='max-w-[250px]'>
                                         每张预览图大约会增加 $0.003 的成本（100 个额外输出 token）。
@@ -292,9 +292,9 @@ export function GenerationForm({
                                     <RadioGroupItem
                                         value='1'
                                         id='partial-1'
-                                        className='border-white/40 text-white data-[state=checked]:border-white data-[state=checked]:text-white'
+                                        className='border-border text-foreground data-[state=checked]:border-primary data-[state=checked]:text-primary'
                                     />
-                                    <Label htmlFor='partial-1' className='cursor-pointer text-white/80'>
+                                    <Label htmlFor='partial-1' className='cursor-pointer text-foreground/80'>
                                         1
                                     </Label>
                                 </div>
@@ -302,9 +302,9 @@ export function GenerationForm({
                                     <RadioGroupItem
                                         value='2'
                                         id='partial-2'
-                                        className='border-white/40 text-white data-[state=checked]:border-white data-[state=checked]:text-white'
+                                        className='border-border text-foreground data-[state=checked]:border-primary data-[state=checked]:text-primary'
                                     />
-                                    <Label htmlFor='partial-2' className='cursor-pointer text-white/80'>
+                                    <Label htmlFor='partial-2' className='cursor-pointer text-foreground/80'>
                                         2
                                     </Label>
                                 </div>
@@ -312,9 +312,9 @@ export function GenerationForm({
                                     <RadioGroupItem
                                         value='3'
                                         id='partial-3'
-                                        className='border-white/40 text-white data-[state=checked]:border-white data-[state=checked]:text-white'
+                                        className='border-border text-foreground data-[state=checked]:border-primary data-[state=checked]:text-primary'
                                     />
-                                    <Label htmlFor='partial-3' className='cursor-pointer text-white/80'>
+                                    <Label htmlFor='partial-3' className='cursor-pointer text-foreground/80'>
                                         3
                                     </Label>
                                 </div>
@@ -323,7 +323,7 @@ export function GenerationForm({
                     )}
 
                     <div className='space-y-1.5'>
-                        <Label htmlFor='prompt' className='text-white'>
+                        <Label htmlFor='prompt' className='text-foreground'>
                             提示词
                         </Label>
                         <Textarea
@@ -333,12 +333,12 @@ export function GenerationForm({
                             onChange={(e) => setPrompt(e.target.value)}
                             required
                             disabled={isLoading}
-                            className='min-h-[80px] rounded-md border border-white/20 bg-black text-white placeholder:text-white/40 focus:border-white/50 focus:ring-white/50'
+                            className='min-h-[80px] rounded-md border border-input bg-background text-foreground placeholder:text-muted-foreground/70 focus:border-ring focus:ring-ring/50'
                         />
                     </div>
 
                     <div className='space-y-2'>
-                        <Label htmlFor='n-slider' className='text-white'>
+                        <Label htmlFor='n-slider' className='text-foreground'>
                             图像数量：{n[0]}
                         </Label>
                         <Slider
@@ -349,12 +349,12 @@ export function GenerationForm({
                             value={n}
                             onValueChange={setN}
                             disabled={isLoading}
-                            className='mt-3 [&>button]:border-black [&>button]:bg-white [&>button]:ring-offset-black [&>span:first-child]:h-1 [&>span:first-child>span]:bg-white'
+                            className='mt-3 [&>button]:border-background [&>button]:bg-primary [&>button]:ring-offset-background [&>span:first-child]:h-1 [&>span:first-child>span]:bg-primary'
                         />
                     </div>
 
                     <div className='space-y-3'>
-                        <Label className='block text-white'>尺寸</Label>
+                        <Label className='block text-foreground'>尺寸</Label>
                         <RadioGroup
                             value={size}
                             onValueChange={(value) => setSize(value as GenerationFormData['size'])}
@@ -366,7 +366,7 @@ export function GenerationForm({
                                     value='custom'
                                     id='size-custom'
                                     label='自定义'
-                                    Icon={SquareDashed}
+                                    Icon={Ruler}
                                 />
                             )}
                             <Tooltip>
@@ -410,10 +410,10 @@ export function GenerationForm({
                             </Tooltip>
                         </RadioGroup>
                         {isGptImage2 && size === 'custom' && (
-                            <div className='space-y-2 rounded-md border border-white/10 bg-white/5 p-3'>
+                            <div className='space-y-2 rounded-md border border-border bg-muted/40 p-3'>
                                 <div className='flex items-center gap-3'>
                                     <div className='flex-1 space-y-1'>
-                                        <Label htmlFor='custom-width' className='text-xs text-white/70'>
+                                        <Label htmlFor='custom-width' className='text-xs text-muted-foreground'>
                                             宽度 (px)
                                         </Label>
                                         <Input
@@ -425,12 +425,12 @@ export function GenerationForm({
                                             value={customWidth}
                                             onChange={(e) => setCustomWidth(parseInt(e.target.value, 10) || 0)}
                                             disabled={isLoading}
-                                            className='rounded-md border border-white/20 bg-black text-white focus:border-white/50 focus:ring-white/50'
+                                            className='rounded-md border border-input bg-background text-foreground focus:border-ring focus:ring-ring/50'
                                         />
                                     </div>
-                                    <span className='pt-5 text-white/60'>×</span>
+                                    <span className='pt-5 text-muted-foreground'>×</span>
                                     <div className='flex-1 space-y-1'>
-                                        <Label htmlFor='custom-height' className='text-xs text-white/70'>
+                                        <Label htmlFor='custom-height' className='text-xs text-muted-foreground'>
                                             高度 (px)
                                         </Label>
                                         <Input
@@ -442,11 +442,11 @@ export function GenerationForm({
                                             value={customHeight}
                                             onChange={(e) => setCustomHeight(parseInt(e.target.value, 10) || 0)}
                                             disabled={isLoading}
-                                            className='rounded-md border border-white/20 bg-black text-white focus:border-white/50 focus:ring-white/50'
+                                            className='rounded-md border border-input bg-background text-foreground focus:border-ring focus:ring-ring/50'
                                         />
                                     </div>
                                 </div>
-                                <p className='text-xs text-white/50'>
+                                <p className='text-xs text-muted-foreground'>
                                     {(customWidth * customHeight).toLocaleString()} 像素（
                                     {((customWidth * customHeight) / 8_294_400 * 100).toFixed(1)}% 上限）·{' '}
                                     {customWidth > 0 && customHeight > 0
@@ -456,7 +456,7 @@ export function GenerationForm({
                                 {!customSizeValidation.valid && (
                                     <p className='text-xs text-red-400'>{customSizeValidation.reason}</p>
                                 )}
-                                <p className='text-xs text-white/40'>
+                                <p className='text-xs text-muted-foreground/70'>
                                     限制：16 的倍数，最大边长 3840px，宽高比 ≤ 3:1，总像素 655,360 至
                                     8,294,400。
                                 </p>
@@ -465,7 +465,7 @@ export function GenerationForm({
                     </div>
 
                     <div className='space-y-3'>
-                        <Label className='block text-white'>质量</Label>
+                        <Label className='block text-foreground'>质量</Label>
                         <RadioGroup
                             value={quality}
                             onValueChange={(value) => setQuality(value as GenerationFormData['quality'])}
@@ -480,7 +480,7 @@ export function GenerationForm({
 
                     {!isGptImage2 && (
                         <div className='space-y-3'>
-                            <Label className='block text-white'>背景</Label>
+                            <Label className='block text-foreground'>背景</Label>
                             <RadioGroup
                                 value={background}
                                 onValueChange={(value) => setBackground(value as GenerationFormData['background'])}
@@ -499,7 +499,7 @@ export function GenerationForm({
                     )}
 
                     <div className='space-y-3'>
-                        <Label className='block text-white'>输出格式</Label>
+                        <Label className='block text-foreground'>输出格式</Label>
                         <RadioGroup
                             value={outputFormat}
                             onValueChange={(value) => setOutputFormat(value as GenerationFormData['output_format'])}
@@ -513,7 +513,7 @@ export function GenerationForm({
 
                     {showCompression && (
                         <div className='space-y-2 pt-2 transition-opacity duration-300'>
-                            <Label htmlFor='compression-slider' className='text-white'>
+                            <Label htmlFor='compression-slider' className='text-foreground'>
                                 压缩率：{compression[0]}%
                             </Label>
                             <Slider
@@ -524,13 +524,13 @@ export function GenerationForm({
                                 value={compression}
                                 onValueChange={setCompression}
                                 disabled={isLoading}
-                                className='mt-3 [&>button]:border-black [&>button]:bg-white [&>button]:ring-offset-black [&>span:first-child]:h-1 [&>span:first-child>span]:bg-white'
+                                className='mt-3 [&>button]:border-background [&>button]:bg-primary [&>button]:ring-offset-background [&>span:first-child]:h-1 [&>span:first-child>span]:bg-primary'
                             />
                         </div>
                     )}
 
                     <div className='space-y-3'>
-                        <Label className='block text-white'>审核等级</Label>
+                        <Label className='block text-foreground'>审核等级</Label>
                         <RadioGroup
                             value={moderation}
                             onValueChange={(value) => setModeration(value as GenerationFormData['moderation'])}
@@ -541,11 +541,11 @@ export function GenerationForm({
                         </RadioGroup>
                     </div>
                 </CardContent>
-                <CardFooter className='border-t border-white/10 p-4'>
+                <CardFooter className='border-t border-border p-4'>
                     <Button
                         type='submit'
                         disabled={isLoading || !prompt || customSizeInvalid}
-                        className='flex w-full items-center justify-center gap-2 rounded-md bg-white text-black hover:bg-white/90 disabled:bg-white/10 disabled:text-white/40'>
+                        className='flex w-full items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-0 disabled:bg-muted disabled:text-muted-foreground'>
                         {isLoading && <Loader2 className='h-4 w-4 animate-spin' />}
                         {isLoading ? '生成中...' : '生成'}
                     </Button>

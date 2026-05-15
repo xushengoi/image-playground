@@ -30,7 +30,7 @@ import {
     Lock,
     LockOpen,
     HelpCircle,
-    SquareDashed,
+    Ruler,
     Info
 } from 'lucide-react';
 import Image from 'next/image';
@@ -119,10 +119,10 @@ const RadioItemWithIcon = ({
         <RadioGroupItem
             value={value}
             id={id}
-            className='border-white/40 text-white data-[state=checked]:border-white data-[state=checked]:text-white'
+            className='border-border text-foreground data-[state=checked]:border-primary data-[state=checked]:text-primary'
         />
-        <Label htmlFor={id} className='flex cursor-pointer items-center gap-2 text-base text-white/80'>
-            <Icon className='h-5 w-5 text-white/60' />
+        <Label htmlFor={id} className='flex cursor-pointer items-center gap-2 text-base text-foreground/80'>
+            <Icon className='h-5 w-5 text-muted-foreground' />
             {label}
         </Label>
     </div>
@@ -510,50 +510,50 @@ export function EditingForm({
     };
 
     return (
-        <Card className='flex h-full w-full flex-col overflow-hidden rounded-lg border border-white/10 bg-black'>
-            <CardHeader className='flex items-start justify-between border-b border-white/10 pb-4'>
+        <Card className='flex h-full w-full flex-col overflow-hidden rounded-lg border border-border bg-card'>
+            <CardHeader className='flex items-start justify-between border-b border-border pb-4'>
                 <div>
                     <div className='flex items-center'>
-                        <CardTitle className='py-1 text-lg font-medium text-white'>编辑图像</CardTitle>
+                        <CardTitle className='py-1 text-lg font-medium text-card-foreground'>编辑图像</CardTitle>
                         {isPasswordRequiredByBackend && (
                             <Button
                                 variant='ghost'
                                 size='icon'
                                 onClick={onOpenPasswordDialog}
-                                className='ml-2 text-white/60 hover:text-white'
+                                className='ml-2 text-muted-foreground hover:text-foreground'
                                 aria-label='配置密码'>
                                 {clientPasswordHash ? <Lock className='h-4 w-4' /> : <LockOpen className='h-4 w-4' />}
                             </Button>
                         )}
                     </div>
-                    <CardDescription className='mt-1 text-white/60'>使用文本提示词修改已有图像。</CardDescription>
+                    <CardDescription className='mt-1 text-muted-foreground'>使用文本提示词修改已有图像。</CardDescription>
                 </div>
                 <ModeToggle currentMode={currentMode} onModeChange={onModeChange} />
             </CardHeader>
             <form onSubmit={handleSubmit} className='flex h-full flex-1 flex-col overflow-hidden'>
                 <CardContent className='flex-1 space-y-5 overflow-y-auto p-4'>
                     <div className='space-y-1.5'>
-                        <Label htmlFor='edit-model-select' className='text-white'>
+                        <Label htmlFor='edit-model-select' className='text-foreground'>
                             模型
                         </Label>
                         <div className='flex items-center gap-4'>
                             <Select value={editModel} onValueChange={(value) => setEditModel(value as EditingFormData['model'])} disabled={isLoading}>
                                 <SelectTrigger
                                     id='edit-model-select'
-                                    className='w-[180px] rounded-md border border-white/20 bg-black text-white focus:border-white/50 focus:ring-white/50'>
+                                    className='w-[180px] rounded-md border border-input bg-background text-foreground focus:border-ring focus:ring-ring/50'>
                                     <SelectValue placeholder='选择模型' />
                                 </SelectTrigger>
-                                <SelectContent className='border-white/20 bg-black text-white'>
-                                    <SelectItem value='gpt-image-2' className='focus:bg-white/10'>
+                                <SelectContent className='border-input bg-background text-foreground'>
+                                    <SelectItem value='gpt-image-2' className='focus:bg-accent'>
                                         gpt-image-2
                                     </SelectItem>
-                                    <SelectItem value='gpt-image-1.5' className='focus:bg-white/10'>
+                                    <SelectItem value='gpt-image-1.5' className='focus:bg-accent'>
                                         gpt-image-1.5
                                     </SelectItem>
-                                    <SelectItem value='gpt-image-1' className='focus:bg-white/10'>
+                                    <SelectItem value='gpt-image-1' className='focus:bg-accent'>
                                         gpt-image-1
                                     </SelectItem>
-                                    <SelectItem value='gpt-image-1-mini' className='focus:bg-white/10'>
+                                    <SelectItem value='gpt-image-1-mini' className='focus:bg-accent'>
                                         gpt-image-1-mini
                                     </SelectItem>
                                 </SelectContent>
@@ -561,7 +561,7 @@ export function EditingForm({
                             {isGptImage2 && (
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <Info className='h-4 w-4 cursor-help text-white/40 hover:text-white/60' />
+                                        <Info className='h-4 w-4 cursor-help text-muted-foreground/70 hover:text-muted-foreground' />
                                     </TooltipTrigger>
                                     <TooltipContent className='max-w-[280px]'>
                                         gpt-image-2 始终以高保真度处理参考图像。这会提升编辑质量，但相比
@@ -577,11 +577,11 @@ export function EditingForm({
                                             checked={enableStreaming}
                                             onCheckedChange={(checked) => setEnableStreaming(!!checked)}
                                             disabled={isLoading || editN[0] > 1}
-                                            className='border-white/40 data-[state=checked]:border-white data-[state=checked]:bg-white data-[state=checked]:text-black disabled:cursor-not-allowed disabled:opacity-50'
+                                            className='border-border data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50'
                                         />
                                         <Label
                                             htmlFor='edit-enable-streaming'
-                                            className={`text-sm ${editN[0] > 1 ? 'cursor-not-allowed text-white/40' : 'cursor-pointer text-white/80'}`}>
+                                            className={`text-sm ${editN[0] > 1 ? 'cursor-not-allowed text-muted-foreground/70' : 'cursor-pointer text-foreground/80'}`}>
                                             启用流式传输
                                         </Label>
                                     </div>
@@ -598,10 +598,10 @@ export function EditingForm({
                     {enableStreaming && (
                         <div className='space-y-3'>
                             <div className='flex items-center gap-2'>
-                                <Label className='text-white'>预览图数量</Label>
+                                <Label className='text-foreground'>预览图数量</Label>
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <HelpCircle className='h-4 w-4 cursor-help text-white/40 hover:text-white/60' />
+                                        <HelpCircle className='h-4 w-4 cursor-help text-muted-foreground/70 hover:text-muted-foreground' />
                                     </TooltipTrigger>
                                     <TooltipContent className='max-w-[250px]'>
                                         每张预览图大约会增加 $0.003 的成本（100 个额外输出 token）。
@@ -617,9 +617,9 @@ export function EditingForm({
                                     <RadioGroupItem
                                         value='1'
                                         id='edit-partial-1'
-                                        className='border-white/40 text-white data-[state=checked]:border-white data-[state=checked]:text-white'
+                                        className='border-border text-foreground data-[state=checked]:border-primary data-[state=checked]:text-primary'
                                     />
-                                    <Label htmlFor='edit-partial-1' className='cursor-pointer text-white/80'>
+                                    <Label htmlFor='edit-partial-1' className='cursor-pointer text-foreground/80'>
                                         1
                                     </Label>
                                 </div>
@@ -627,9 +627,9 @@ export function EditingForm({
                                     <RadioGroupItem
                                         value='2'
                                         id='edit-partial-2'
-                                        className='border-white/40 text-white data-[state=checked]:border-white data-[state=checked]:text-white'
+                                        className='border-border text-foreground data-[state=checked]:border-primary data-[state=checked]:text-primary'
                                     />
-                                    <Label htmlFor='edit-partial-2' className='cursor-pointer text-white/80'>
+                                    <Label htmlFor='edit-partial-2' className='cursor-pointer text-foreground/80'>
                                         2
                                     </Label>
                                 </div>
@@ -637,9 +637,9 @@ export function EditingForm({
                                     <RadioGroupItem
                                         value='3'
                                         id='edit-partial-3'
-                                        className='border-white/40 text-white data-[state=checked]:border-white data-[state=checked]:text-white'
+                                        className='border-border text-foreground data-[state=checked]:border-primary data-[state=checked]:text-primary'
                                     />
-                                    <Label htmlFor='edit-partial-3' className='cursor-pointer text-white/80'>
+                                    <Label htmlFor='edit-partial-3' className='cursor-pointer text-foreground/80'>
                                         3
                                     </Label>
                                 </div>
@@ -648,7 +648,7 @@ export function EditingForm({
                     )}
 
                     <div className='space-y-1.5'>
-                        <Label htmlFor='edit-prompt' className='text-white'>
+                        <Label htmlFor='edit-prompt' className='text-foreground'>
                             提示词
                         </Label>
                         <Textarea
@@ -658,17 +658,17 @@ export function EditingForm({
                             onChange={(e) => setEditPrompt(e.target.value)}
                             required
                             disabled={isLoading}
-                            className='min-h-[80px] rounded-md border border-white/20 bg-black text-white placeholder:text-white/40 focus:border-white/50 focus:ring-white/50'
+                            className='min-h-[80px] rounded-md border border-input bg-background text-foreground placeholder:text-muted-foreground/70 focus:border-ring focus:ring-ring/50'
                         />
                     </div>
 
                     <div className='space-y-2'>
-                        <Label className='text-white'>源图像（最多 10 张）</Label>
+                        <Label className='text-foreground'>源图像（最多 10 张）</Label>
                         <Label
                             htmlFor='image-files-input'
-                            className='flex h-10 w-full cursor-pointer items-center justify-between rounded-md border border-white/20 bg-black px-3 py-2 text-sm transition-colors hover:bg-white/5'>
-                            <span className='truncate pr-2 text-white/60'>{displayFileNames(imageFiles)}</span>
-                            <span className='flex shrink-0 items-center gap-1.5 rounded-md bg-white/10 px-3 py-1 text-xs font-medium text-white/80 hover:bg-white/20'>
+                            className='flex h-10 w-full cursor-pointer items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm transition-colors hover:bg-accent'>
+                            <span className='truncate pr-2 text-muted-foreground'>{displayFileNames(imageFiles)}</span>
+                            <span className='flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-3 py-1 text-xs font-medium text-accent-foreground hover:bg-accent/80'>
                                 <Upload className='h-3 w-3' /> 浏览...
                             </span>
                         </Label>
@@ -690,7 +690,7 @@ export function EditingForm({
                                             alt={`源图预览 ${index + 1}`}
                                             width={80}
                                             height={80}
-                                            className='rounded border border-white/10 object-cover'
+                                            className='rounded border border-border object-cover'
                                             unoptimized
                                         />
                                         <Button
@@ -709,14 +709,14 @@ export function EditingForm({
                     </div>
 
                     <div className='space-y-3'>
-                        <Label className='block text-white'>蒙版</Label>
+                        <Label className='block text-foreground'>蒙版</Label>
                         <Button
                             type='button'
                             variant='outline'
                             size='sm'
                             onClick={() => setEditShowMaskEditor(!editShowMaskEditor)}
                             disabled={isLoading || !editOriginalImageSize}
-                            className='w-full justify-start border-white/20 px-3 text-white/80 hover:bg-white/10 hover:text-white'>
+                            className='w-full justify-start border-input px-3 text-foreground/80 hover:bg-accent hover:text-foreground'>
                             {editShowMaskEditor
                                 ? '关闭蒙版编辑器'
                                 : editGeneratedMaskFile
@@ -729,12 +729,12 @@ export function EditingForm({
                         </Button>
 
                         {editShowMaskEditor && firstImagePreviewUrl && editOriginalImageSize && (
-                            <div className='space-y-3 rounded-md border border-white/20 bg-black p-3'>
-                                <p className='text-xs text-white/60'>
+                            <div className='space-y-3 rounded-md border border-input bg-background p-3'>
+                                <p className='text-xs text-muted-foreground'>
                                     在下方图像上绘制以标记需要编辑的区域（绘制区域将在蒙版中变为透明）。
                                 </p>
                                 <div
-                                    className='relative mx-auto w-full overflow-hidden rounded border border-white/10'
+                                    className='relative mx-auto w-full overflow-hidden rounded border border-border'
                                     style={{
                                         maxWidth: `min(100%, ${editOriginalImageSize.width}px)`,
                                         aspectRatio: `${editOriginalImageSize.width} / ${editOriginalImageSize.height}`
@@ -763,7 +763,7 @@ export function EditingForm({
                                 </div>
                                 <div className='grid grid-cols-1 gap-4 pt-2'>
                                     <div className='space-y-2'>
-                                        <Label htmlFor='brush-size-slider' className='text-sm text-white'>
+                                        <Label htmlFor='brush-size-slider' className='text-sm text-foreground'>
                                             笔刷大小：{editBrushSize[0]}px
                                         </Label>
                                         <Slider
@@ -774,7 +774,7 @@ export function EditingForm({
                                             value={editBrushSize}
                                             onValueChange={setEditBrushSize}
                                             disabled={isLoading}
-                                            className='mt-1 [&>button]:border-black [&>button]:bg-white [&>button]:ring-offset-black [&>span:first-child]:h-1 [&>span:first-child>span]:bg-white'
+                                            className='mt-1 [&>button]:border-background [&>button]:bg-primary [&>button]:ring-offset-background [&>span:first-child]:h-1 [&>span:first-child>span]:bg-primary'
                                         />
                                     </div>
                                 </div>
@@ -785,7 +785,7 @@ export function EditingForm({
                                         size='sm'
                                         onClick={() => maskInputRef.current?.click()}
                                         disabled={isLoading || !editOriginalImageSize}
-                                        className='mr-auto border-white/20 text-white/80 hover:bg-white/10 hover:text-white'>
+                                        className='mr-auto border-input text-foreground/80 hover:bg-accent hover:text-foreground'>
                                         <UploadCloud className='mr-1.5 h-4 w-4' /> 上传蒙版
                                     </Button>
                                     <Input
@@ -803,7 +803,7 @@ export function EditingForm({
                                             size='sm'
                                             onClick={handleClearMask}
                                             disabled={isLoading}
-                                            className='border-white/20 text-white/80 hover:bg-white/10 hover:text-white'>
+                                            className='border-input text-foreground/80 hover:bg-accent hover:text-foreground'>
                                             <Eraser className='mr-1.5 h-4 w-4' /> 清除
                                         </Button>
                                         <Button
@@ -812,14 +812,14 @@ export function EditingForm({
                                             size='sm'
                                             onClick={generateAndSaveMask}
                                             disabled={isLoading || editDrawnPoints.length === 0}
-                                            className='bg-white text-black hover:bg-white/90 disabled:opacity-50'>
+                                            className='bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50'>
                                             <Save className='mr-1.5 h-4 w-4' /> 保存蒙版
                                         </Button>
                                     </div>
                                 </div>
                                 {editMaskPreviewUrl && (
-                                    <div className='mt-3 border-t border-white/10 pt-3 text-center'>
-                                        <Label className='mb-1.5 block text-sm text-white'>
+                                    <div className='mt-3 border-t border-border pt-3 text-center'>
+                                        <Label className='mb-1.5 block text-sm text-foreground'>
                                             生成的蒙版预览：
                                         </Label>
                                         <div className='inline-block rounded border border-gray-300 bg-white p-1'>
@@ -851,7 +851,7 @@ export function EditingForm({
                     </div>
 
                     <div className='space-y-3'>
-                        <Label className='block text-white'>尺寸</Label>
+                        <Label className='block text-foreground'>尺寸</Label>
                         <RadioGroup
                             value={editSize}
                             onValueChange={(value) => setEditSize(value as EditingFormData['size'])}
@@ -863,7 +863,7 @@ export function EditingForm({
                                     value='custom'
                                     id='edit-size-custom'
                                     label='自定义'
-                                    Icon={SquareDashed}
+                                    Icon={Ruler}
                                 />
                             )}
                             <Tooltip>
@@ -907,10 +907,10 @@ export function EditingForm({
                             </Tooltip>
                         </RadioGroup>
                         {isGptImage2 && editSize === 'custom' && (
-                            <div className='space-y-2 rounded-md border border-white/10 bg-white/5 p-3'>
+                            <div className='space-y-2 rounded-md border border-border bg-muted/40 p-3'>
                                 <div className='flex items-center gap-3'>
                                     <div className='flex-1 space-y-1'>
-                                        <Label htmlFor='edit-custom-width' className='text-xs text-white/70'>
+                                        <Label htmlFor='edit-custom-width' className='text-xs text-muted-foreground'>
                                             宽度 (px)
                                         </Label>
                                         <Input
@@ -922,12 +922,12 @@ export function EditingForm({
                                             value={editCustomWidth}
                                             onChange={(e) => setEditCustomWidth(parseInt(e.target.value, 10) || 0)}
                                             disabled={isLoading}
-                                            className='rounded-md border border-white/20 bg-black text-white focus:border-white/50 focus:ring-white/50'
+                                            className='rounded-md border border-input bg-background text-foreground focus:border-ring focus:ring-ring/50'
                                         />
                                     </div>
-                                    <span className='pt-5 text-white/60'>×</span>
+                                    <span className='pt-5 text-muted-foreground'>×</span>
                                     <div className='flex-1 space-y-1'>
-                                        <Label htmlFor='edit-custom-height' className='text-xs text-white/70'>
+                                        <Label htmlFor='edit-custom-height' className='text-xs text-muted-foreground'>
                                             高度 (px)
                                         </Label>
                                         <Input
@@ -939,11 +939,11 @@ export function EditingForm({
                                             value={editCustomHeight}
                                             onChange={(e) => setEditCustomHeight(parseInt(e.target.value, 10) || 0)}
                                             disabled={isLoading}
-                                            className='rounded-md border border-white/20 bg-black text-white focus:border-white/50 focus:ring-white/50'
+                                            className='rounded-md border border-input bg-background text-foreground focus:border-ring focus:ring-ring/50'
                                         />
                                     </div>
                                 </div>
-                                <p className='text-xs text-white/50'>
+                                <p className='text-xs text-muted-foreground'>
                                     {(editCustomWidth * editCustomHeight).toLocaleString()} 像素（
                                     {((editCustomWidth * editCustomHeight) / 8_294_400 * 100).toFixed(1)}% 上限）·{' '}
                                     {editCustomWidth > 0 && editCustomHeight > 0
@@ -953,7 +953,7 @@ export function EditingForm({
                                 {!customSizeValidation.valid && (
                                     <p className='text-xs text-red-400'>{customSizeValidation.reason}</p>
                                 )}
-                                <p className='text-xs text-white/40'>
+                                <p className='text-xs text-muted-foreground/70'>
                                     限制：16 的倍数，最大边长 3840px，宽高比 ≤ 3:1，总像素 655,360 至
                                     8,294,400。
                                 </p>
@@ -962,7 +962,7 @@ export function EditingForm({
                     </div>
 
                     <div className='space-y-3'>
-                        <Label className='block text-white'>质量</Label>
+                        <Label className='block text-foreground'>质量</Label>
                         <RadioGroup
                             value={editQuality}
                             onValueChange={(value) => setEditQuality(value as EditingFormData['quality'])}
@@ -976,7 +976,7 @@ export function EditingForm({
                     </div>
 
                     <div className='space-y-2'>
-                        <Label htmlFor='edit-n-slider' className='text-white'>
+                        <Label htmlFor='edit-n-slider' className='text-foreground'>
                             图像数量：{editN[0]}
                         </Label>
                         <Slider
@@ -987,15 +987,15 @@ export function EditingForm({
                             value={editN}
                             onValueChange={setEditN}
                             disabled={isLoading}
-                            className='mt-3 [&>button]:border-black [&>button]:bg-white [&>button]:ring-offset-black [&>span:first-child]:h-1 [&>span:first-child>span]:bg-white'
+                            className='mt-3 [&>button]:border-background [&>button]:bg-primary [&>button]:ring-offset-background [&>span:first-child]:h-1 [&>span:first-child>span]:bg-primary'
                         />
                     </div>
                 </CardContent>
-                <CardFooter className='border-t border-white/10 p-4'>
+                <CardFooter className='border-t border-border p-4'>
                     <Button
                         type='submit'
                         disabled={isLoading || !editPrompt || imageFiles.length === 0 || customSizeInvalid}
-                        className='flex w-full items-center justify-center gap-2 rounded-md bg-white text-black hover:bg-white/90 disabled:bg-white/10 disabled:text-white/40'>
+                        className='flex w-full items-center justify-center gap-2 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-0 disabled:bg-muted disabled:text-muted-foreground'>
                         {isLoading && <Loader2 className='h-4 w-4 animate-spin' />}
                         {isLoading ? '编辑中...' : '编辑图像'}
                     </Button>

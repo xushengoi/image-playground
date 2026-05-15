@@ -52,7 +52,7 @@ export function ImageOutput({
     const canSendToEdit = !isLoading && isSingleImageView && imageBatch && imageBatch[viewMode];
 
     return (
-        <div className='flex h-full min-h-[300px] w-full flex-col items-center justify-between gap-4 overflow-hidden rounded-lg border border-white/20 bg-black p-4'>
+        <div className='flex h-full min-h-[300px] w-full flex-col items-center justify-between gap-4 overflow-hidden rounded-lg border border-border bg-card p-4'>
             <div className='relative flex h-full w-full flex-grow items-center justify-center overflow-hidden'>
                 {isLoading ? (
                     streamingPreviewImages && streamingPreviewImages.size > 0 ? (
@@ -97,7 +97,7 @@ export function ImageOutput({
                             </div>
                         </div>
                     ) : (
-                        <div className='flex flex-col items-center justify-center text-white/60'>
+                        <div className='flex flex-col items-center justify-center text-muted-foreground'>
                             <Loader2 className='mb-2 h-8 w-8 animate-spin' />
                             <p>正在生成图像...</p>
                         </div>
@@ -109,7 +109,7 @@ export function ImageOutput({
                             {imageBatch.map((img, index) => (
                                 <div
                                     key={img.filename}
-                                    className='relative aspect-square overflow-hidden rounded border border-white/10'>
+                                    className='relative aspect-square overflow-hidden rounded border border-border'>
                                     <Image
                                         src={img.path}
                                         alt={`生成的图像 ${index + 1}`}
@@ -131,12 +131,12 @@ export function ImageOutput({
                             unoptimized
                         />
                     ) : (
-                        <div className='text-center text-white/40'>
+                        <div className='text-center text-muted-foreground/70'>
                             <p>显示图像出错。</p>
                         </div>
                     )
                 ) : (
-                    <div className='text-center text-white/40'>
+                    <div className='text-center text-muted-foreground/70'>
                         <p>生成的图像将显示在此处。</p>
                     </div>
                 )}
@@ -144,15 +144,15 @@ export function ImageOutput({
 
             <div className='flex h-10 w-full shrink-0 items-center justify-center gap-4'>
                 {showCarousel && (
-                    <div className='flex items-center gap-1.5 rounded-md border border-white/10 bg-neutral-800/50 p-1'>
+                    <div className='flex items-center gap-1.5 rounded-md border border-border bg-muted/50 p-1'>
                         <Button
                             variant='ghost'
                             size='icon'
                             className={cn(
                                 'h-8 w-8 rounded p-1',
                                 viewMode === 'grid'
-                                    ? 'bg-white/20 text-white'
-                                    : 'text-white/50 hover:bg-white/10 hover:text-white/80'
+                                    ? 'bg-accent text-accent-foreground'
+                                    : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
                             )}
                             onClick={() => onViewChange('grid')}
                             aria-label='显示网格视图'>
@@ -166,7 +166,7 @@ export function ImageOutput({
                                 className={cn(
                                     'h-8 w-8 overflow-hidden rounded p-0.5',
                                     viewMode === index
-                                        ? 'ring-2 ring-white ring-offset-1 ring-offset-black'
+                                        ? 'ring-2 ring-ring ring-offset-1 ring-offset-background'
                                         : 'opacity-60 hover:opacity-100'
                                 )}
                                 onClick={() => onViewChange(index)}
@@ -190,7 +190,7 @@ export function ImageOutput({
                     onClick={handleSendClick}
                     disabled={!canSendToEdit}
                     className={cn(
-                        'shrink-0 border-white/20 text-white/80 hover:bg-white/10 hover:text-white disabled:pointer-events-none disabled:opacity-50',
+                        'shrink-0 disabled:pointer-events-none disabled:opacity-50',
                         // Hide button completely if grid view is active and there are multiple images
                         showCarousel && viewMode === 'grid' ? 'invisible' : 'visible'
                     )}>
