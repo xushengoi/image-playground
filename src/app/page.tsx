@@ -10,7 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { calculateApiCost, type CostDetails, type GptImageModel } from '@/lib/cost-utils';
 import { getPresetDimensions } from '@/lib/size-utils';
 import { db, type ImageRecord } from '@/lib/db';
-import { withBasePath } from '@/lib/base-path';
+import { apiUrls, fetchAuthStatus, fetchImage, postImageDelete, postImages } from '@/lib/api-client';
 import { useLiveQuery } from 'dexie-react-hooks';
 import * as React from 'react';
 
@@ -178,9 +178,9 @@ export default function HomePage() {
     }, []);
 
     React.useEffect(() => {
-        const fetchAuthStatus = async () => {
+        const loadAuthStatus = async () => {
             try {
-                const response = await fetch(withBasePath('/api/auth-status'));
+                const response = await fetchAuthStatus();
                 if (!response.ok) {
                     throw new Error('Failed to fetch auth status');
                 }
@@ -192,7 +192,7 @@ export default function HomePage() {
             }
         };
 
-        fetchAuthStatus();
+        loadAuthStatus();
         const storedHash = localStorage.getItem('clientPasswordHash');
         if (storedHash) {
             setClientPasswordHash(storedHash);
@@ -373,10 +373,7 @@ export default function HomePage() {
         }
 
         try {
-            const response = await fetch(withBasePath('/api/images'), {
-                method: 'POST',
-                body: apiFormData
-            });
+            const response = await postImages(apiFormData);
 
             // Check if response is SSE (streaming)
             const contentType = response.headers.get('content-type');
@@ -670,7 +667,7 @@ export default function HomePage() {
                 if (originalStorageMode === 'indexeddb') {
                     path = getImageSrc(imgInfo.filename);
                 } else {
-                    path = withBasePath(`/api/image/${imgInfo.filename}`);
+                    path = apiUrls.image(imgInfo.filename);
                 }
 
                 if (path) {
@@ -759,7 +756,7 @@ export default function HomePage() {
                     throw new Error(`本地数据库中未找到图像 ${filename}。`);
                 }
             } else {
-                const response = await fetch(withBasePath(`/api/image/${filename}`));
+                const response = await fetchImage(filename);
                 if (!response.ok) {
                     throw new Error(`获取图像失败：${response.statusText}`);
                 }
@@ -815,11 +812,7 @@ export default function HomePage() {
                         apiPayload.passwordHash = clientPasswordHash;
                     }
 
-                    const response = await fetch(withBasePath('/api/image-delete'), {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(apiPayload)
-                    });
+                    const response = await postImageDelete(apiPayload);
 
                     const result = await response.json();
                     if (!response.ok) {

@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: 'GPT 图像 Playground',
+    title: '图像 Playground',
     description: '使用 OpenAI 的 GPT 图像模型生成和编辑图像。',
     icons: {
-        icon: '/favicon.svg'
+        icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/icon-brush.svg`
     }
 };
 

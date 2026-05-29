@@ -3,7 +3,7 @@ import fs from 'fs/promises';
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 import path from 'path';
-import { withBasePath } from '@/lib/base-path';
+import { apiUrls } from '@/lib/api-client';
 
 // Streaming event types
 type StreamingEvent = {
@@ -24,10 +24,16 @@ type StreamingEvent = {
     error?: string;
 };
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-    baseURL: process.env.OPENAI_API_BASE_URL
-});
+let openaiClient: OpenAI | null = null;
+function getOpenAI(): OpenAI {
+    if (!openaiClient) {
+        openaiClient = new OpenAI({
+            apiKey: process.env.OPENAI_API_KEY,
+            baseURL: process.env.OPENAI_API_BASE_URL
+        });
+    }
+    return openaiClient;
+}
 
 const outputDir = path.resolve(process.cwd(), 'generated-images');
 
@@ -181,7 +187,7 @@ export async function POST(request: NextRequest) {
                     partial_images: actualPartialImages
                 };
 
-                const stream = await openai.images.generate(streamParams);
+                const stream = await getOpenAI().images.generate(streamParams);
 
                 // Create SSE response
                 const encoder = new TextEncoder();
@@ -225,7 +231,7 @@ export async function POST(request: NextRequest) {
                                         filename,
                                         b64_json: event.b64_json || '',
                                         output_format: fileExtension,
-                                        ...(effectiveStorageMode === 'fs' ? { path: withBasePath(`/api/image/${filename}`) } : {})
+                                        ...(effectiveStorageMode === 'fs' ? { path: apiUrls.image(filename) } : {})
                                     };
                                     completedImages.push(imageData);
 
@@ -234,7 +240,7 @@ export async function POST(request: NextRequest) {
                                         index: currentIndex,
                                         filename,
                                         b64_json: event.b64_json,
-                                        path: effectiveStorageMode === 'fs' ? withBasePath(`/api/image/${filename}`) : undefined,
+                                        path: effectiveStorageMode === 'fs' ? apiUrls.image(filename) : undefined,
                                         output_format: fileExtension
                                     };
                                     controller.enqueue(encoder.encode(`data: ${JSON.stringify(completedEvent)}\n\n`));
@@ -279,7 +285,7 @@ export async function POST(request: NextRequest) {
 
             const params: OpenAI.Images.ImageGenerateParams = baseParams;
             console.log('Calling OpenAI generate with params:', params);
-            result = await openai.images.generate(params);
+            result = await getOpenAI().images.generate(params);
         } else if (mode === 'edit') {
             const n = parseInt((formData.get('n') as string) || '1', 10);
             // gpt-image-2 accepts arbitrary WxH strings that the SDK's narrow literal union doesn't express.
@@ -325,7 +331,7 @@ export async function POST(request: NextRequest) {
                     ...(maskFile ? { mask: maskFile } : {})
                 };
 
-                const stream = await openai.images.edit(streamEditParams);
+                const stream = await getOpenAI().images.edit(streamEditParams);
 
                 // Create SSE response for edit
                 const encoder = new TextEncoder();
@@ -369,7 +375,7 @@ export async function POST(request: NextRequest) {
                                         filename,
                                         b64_json: event.b64_json || '',
                                         output_format: fileExtension,
-                                        ...(effectiveStorageMode === 'fs' ? { path: withBasePath(`/api/image/${filename}`) } : {})
+                                        ...(effectiveStorageMode === 'fs' ? { path: apiUrls.image(filename) } : {})
                                     };
                                     completedImages.push(imageData);
 
@@ -378,7 +384,7 @@ export async function POST(request: NextRequest) {
                                         index: currentIndex,
                                         filename,
                                         b64_json: event.b64_json,
-                                        path: effectiveStorageMode === 'fs' ? withBasePath(`/api/image/${filename}`) : undefined,
+                                        path: effectiveStorageMode === 'fs' ? apiUrls.image(filename) : undefined,
                                         output_format: fileExtension
                                     };
                                     controller.enqueue(encoder.encode(`data: ${JSON.stringify(completedEvent)}\n\n`));
@@ -431,7 +437,7 @@ export async function POST(request: NextRequest) {
                 image: `[${imageFiles.map((f) => f.name).join(', ')}]`,
                 mask: maskFile ? maskFile.name : 'N/A'
             });
-            result = await openai.images.edit(params);
+            result = await getOpenAI().images.edit(params);
         } else {
             return NextResponse.json({ error: 'Invalid mode specified' }, { status: 400 });
         }
@@ -470,7 +476,7 @@ export async function POST(request: NextRequest) {
                 };
 
                 if (effectiveStorageMode === 'fs') {
-                    imageResult.path = withBasePath(`/api/image/${filename}`);
+                    imageResult.path = apiUrls.image(filename);
                 }
 
                 return imageResult;

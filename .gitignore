@@ -42,3 +42,14 @@ next-env.d.ts
 
 # generated images
 generated-images/
+
+# IDE
+.idea/
+
+# Claude Code 本地配置
+.claude/
+
+# 个人/私有文件（含服务器地址、翻译笔记、个人 compose 配置）
+推送服务器说明.md
+TRANSLATION_LOG.md
+docker-compose.yml
